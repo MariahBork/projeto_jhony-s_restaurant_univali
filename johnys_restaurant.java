@@ -87,7 +87,7 @@ class PagamentoDinheiro implements Pagamento { // Classe para pagamento em dinhe
     }
 }
 
-public class Main { // Classe principal que contém o método main e controla o fluxo do sistema
+class Main { // Classe principal que contém o método main e controla o fluxo do sistema
     private static List<Usuario> usuarios = new ArrayList<>(); // Array para todos os funcionários criados
     private static List<Produto> produtos = new ArrayList<>(); // Array para todos os produtos criados
     private static Usuario usuarioLogado = null; // Armazena o usuário atualmente logado
@@ -127,6 +127,14 @@ public class Main { // Classe principal que contém o método main e controla o 
         System.out.println("3. Sair");     // Opção 3 - Sair do sistema
         System.out.print("Escolha uma opção (digite o número): "); // Solicita escolha do usuário
         
+        if (!scanner.hasNextInt()) { // entrada encerrada ou valor não numérico
+            System.out.println("\nEntrada inválida, encerrando.");
+            System.exit(0);
+        }
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int opcao = scanner.nextInt(); // Lê a opção escolhida pelo usuário
         scanner.nextLine(); // Limpar buffer do teclado
         
@@ -184,6 +192,10 @@ public class Main { // Classe principal que contém o método main e controla o 
         System.out.println("5. Logout");              // Opção 5 - Fazer logout
         System.out.print("Escolha uma opção: ");      // Solicita escolha
         
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int opcao = scanner.nextInt(); // Lê a opção escolhida
         scanner.nextLine(); // Limpar buffer do teclado
         
@@ -219,6 +231,10 @@ public class Main { // Classe principal que contém o método main e controla o 
         System.out.println("4. Logout");             // Opção 4 - Fazer logout
         System.out.print("Escolha uma opção (digite o número): "); // Solicita escolha
         
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int opcao = scanner.nextInt(); // Lê a opção escolhida
         scanner.nextLine(); // Limpar buffer do teclado
         
@@ -257,6 +273,10 @@ public class Main { // Classe principal que contém o método main e controla o 
     private static void excluirProduto() { // Etapa de exclusão de um produto
         verCardapio(); // Mostra o cardápio atual
         System.out.print("Escolha o número do produto para excluir: "); // Solicita número do produto
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int escolha = scanner.nextInt(); // Lê a escolha do usuário
         scanner.nextLine(); // Limpar buffer do teclado
         
@@ -280,6 +300,10 @@ public class Main { // Classe principal que contém o método main e controla o 
     private static void adicionarAoCarrinho(Cliente cliente) { // Adiciona produto ao carrinho do cliente
         verCardapio(); // Mostra o cardápio para o cliente
         System.out.print("Escolha o número do produto: "); // Solicita escolha do produto
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int escolha = scanner.nextInt(); // Lê a escolha do usuário
         scanner.nextLine(); // Limpar buffer do teclado
         
@@ -306,6 +330,10 @@ public class Main { // Classe principal que contém o método main e controla o 
         System.out.println("1. Cartão");    // Opção 1 - Cartão
         System.out.println("2. Dinheiro");  // Opção 2 - Dinheiro
         System.out.print("Escolha: ");      // Solicita escolha
+        if (!scanner.hasNextInt()) {
+            System.out.println("Entrada inválida.");
+            return;
+        }
         int formaPagamento = scanner.nextInt(); // Lê a forma de pagamento
         scanner.nextLine(); // Limpar buffer do teclado
         
