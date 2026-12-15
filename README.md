@@ -1,31 +1,29 @@
 # Jhonny's Restaurant
 
-Sistema de gerenciamento de restaurante em **Java**, rodando no terminal. Trabalho de
-Programação Orientada a Objetos: o exercício foi modelar um domínio real com hierarquia
-de classes, composição e um fluxo de compra completo.
+A restaurant management system in **Java**, running in the terminal. Built for an
+Object-Oriented Programming assignment, the exercise was modelling a real domain with class
+hierarchy, composition and a complete purchase flow.
 
-Todo o código está em um único arquivo, `johnys_restaurant.java`, com as classes
-declaradas no mesmo arquivo — opção válida em Java e comum em trabalhos de disciplina.
+All the code lives in a single file, `johnys_restaurant.java`, with the classes declared
+inside it — valid in Java and common in coursework.
 
-## O que o sistema faz
+## What the system does
 
-**Lado do cliente**
+**Customer side**
+- Sign up and log in with name and password
+- Browse the menu by category (food, drinks and desserts)
+- Add products to the cart, view the cart and check the total
+- Check out and clear the cart
 
-- Cadastro e login com nome e senha
-- Navegação pelo cardápio por categoria (comidas, bebidas e sobremesas)
-- Adicionar produtos ao carrinho, ver o carrinho e conferir o total
-- Finalizar a compra e limpar o carrinho
+**Staff side**
+- Log in with staff credentials
+- Register new products in the menu
+- List the products
 
-**Lado do funcionário**
-
-- Login com credenciais de funcionário
-- Cadastro de novos produtos no cardápio
-- Consulta da lista de produtos
-
-## Modelagem das classes
+## The class model
 
 ```
-Usuario (abstrata)
+Usuario (abstract)
 ├── nome, senha
 ├── Funcionario
 └── Cliente
@@ -35,54 +33,72 @@ Produto
 └── nome, categoria, preco
 ```
 
-`Usuario` é abstrata porque não existe "um usuário" genérico no sistema: ou é cliente ou
-é funcionário. Os dois herdam o nome e a senha, mas só o cliente tem carrinho — o que
-mostra a diferença entre o que é comum à hierarquia e o que pertence a um caso específico.
+`Usuario` is abstract because there is no generic "user" in the system: it is either a
+customer or a staff member. Both inherit name and password, but only the customer has a
+cart — which shows the difference between what is common to the hierarchy and what belongs
+to one case.
 
-`Cliente` **tem** produtos no carrinho (composição), em vez de herdar de uma lista. O
-`calcularTotal()` percorre o carrinho somando os preços, e `limparCarrinho()` zera o
-estado depois da compra.
+`Cliente` **has** products in its cart (composition) instead of extending a list.
+`calcularTotal()` walks the cart summing the prices, and `limparCarrinho()` resets the state
+after checkout.
 
-## Como executar
+## How to run
 
-Precisa apenas do **JDK instalado** (Java 8 ou superior). Confira com:
+Needs only a JDK (Java 8 or above). Check with:
 
 ```bash
 java -version
 javac -version
 ```
 
-Se o segundo comando não responder, falta o JDK — só o runtime não compila.
+If the second command does not respond, the JDK is missing — the runtime alone does not
+compile.
 
 ```bash
 git clone https://github.com/MariahBork/projeto_jhony-s_restaurant_univali.git
 cd projeto_jhony-s_restaurant_univali
 javac johnys_restaurant.java
-java johnys_restaurant
+java Main
 ```
 
-Atenção ao nome: o arquivo é `johnys_restaurant.java` (com apóstrofo removido) e a
-classe que tem o `main` segue esse mesmo nome — é o que o `javac` exige. Se você compilar
-de outro jeito e aparecer `ClassNotFoundException`, confira se a classe do `main` tem o
-mesmo nome do arquivo.
+Note the names: the file is `johnys_restaurant.java` (apostrophe removed) and the class
+holding `main` is `Main`, which is **not** public — a public class must live in a file with
+its own name, and making it public here would stop the project from compiling. `javac`
+builds every class in the file, and `java Main` runs the entry point.
 
-## Estrutura
+## A bug that was fixed here
+
+The entry class was declared `public class Main` inside `johnys_restaurant.java`. Java
+requires a public class to be in a file named after it, so `javac` refused the whole
+project with:
+
+```
+error: class Main is public, should be declared in a file named Main.java
+```
+
+Removing `public` makes the file compile while keeping `Main` as the entry point.
+
+The input handling was also hardened: reading a menu option that could not be converted
+threw `NoSuchElementException` and crashed the program. It now ends cleanly instead.
+
+## Structure
 
 ```
 projeto_jhony-s_restaurant_univali/
-└── johnys_restaurant.java    todo o sistema (17 KB)
+├── johnys_restaurant.java   the whole system
+└── .gitignore               ignores compiled .class files
 ```
 
-## O que eu faria diferente hoje
+## What I would do differently
 
-- **Separar as classes em arquivos próprios.** Um arquivo com tudo funciona, mas
-  `Usuario`, `Produto` e `Cliente` merecem cada um o seu, como manda a convenção Java.
-- **Guardar as senhas com hash.** Hoje a senha fica em texto puro na memória, o que é
-  aceitável num exercício mas nunca num sistema real.
-- **Persistir os dados.** Ao fechar o programa, produtos cadastrados e usuários somem.
-  Um arquivo ou um banco resolveria.
-- **Testes.** Não há teste automatizado: a validação foi feita rodando o programa.
+- **Split the classes into their own files.** One file works, but `Usuario`, `Produto` and
+  `Cliente` each deserve their own, as the Java convention requires.
+- **Hash the passwords.** They sit in plain text in memory today, acceptable for an
+  exercise but never in a real system.
+- **Persist the data.** Products and users are lost when the program closes; a file or a
+  database would fix that.
+- **Add tests.** There are none: validation was done by running the program.
 
 ---
 
-**Autora:** Mariah Bork · Ciência da Computação, Univali
+**Author:** Mariah Bork · Computer Science, Univali
